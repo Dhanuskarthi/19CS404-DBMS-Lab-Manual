@@ -1,305 +1,220 @@
-# Experiment 2: DDL Commands
+# Experiment 3: DML Commands
+
 ## AIM
-To study and implement DDL commands and different types of constraints.
+To study and implement DML (Data Manipulation Language) commands.
 
 ## THEORY
 
-### 1. CREATE
-Used to create a new relation (table).
-
+### 1. INSERT INTO
+Used to add records into a relation.
+These are three type of INSERT INTO queries which are as
+A)Inserting a single record
+**Syntax (Single Row):**
+```sql
+INSERT INTO table_name (field_1, field_2, ...) VALUES (value_1, value_2, ...);
+```
+**Syntax (Multiple Rows):**
+```sql
+INSERT INTO table_name (field_1, field_2, ...) VALUES
+(value_1, value_2, ...),
+(value_3, value_4, ...);
+```
+**Syntax (Insert from another table):**
+```sql
+INSERT INTO table_name SELECT * FROM other_table WHERE condition;
+```
+### 2. UPDATE
+Used to modify records in a relation.
+Syntax:
+```sql
+UPDATE table_name SET column1 = value1, column2 = value2 WHERE condition;
+```
+### 3. DELETE
+Used to delete records from a relation.
+**Syntax (All rows):**
+```sql
+DELETE FROM table_name;
+```
+**Syntax (Specific condition):**
+```sql
+DELETE FROM table_name WHERE condition;
+```
+### 4. SELECT
+Used to retrieve records from a table.
 **Syntax:**
 ```sql
-CREATE TABLE (
-  field_1 data_type(size),
-  field_2 data_type(size),
-  ...
-);
+SELECT column1, column2 FROM table_name WHERE condition;
 ```
-### 2. ALTER
-Used to add, modify, drop, or rename fields in an existing relation.
-(a) ADD
-```sql
-ALTER TABLE std ADD (Address CHAR(10));
-```
-(b) MODIFY
-```sql
-ALTER TABLE relation_name MODIFY (field_1 new_data_type(size));
-```
-(c) DROP
-```sql
-ALTER TABLE relation_name DROP COLUMN field_name;
-```
-(d) RENAME
-```sql
-ALTER TABLE relation_name RENAME COLUMN old_field_name TO new_field_name;
-```
-### 3. DROP TABLE
-Used to permanently delete the structure and data of a table.
-```sql
-DROP TABLE relation_name;
-```
-### 4. RENAME
-Used to rename an existing database object.
-```sql
-RENAME TABLE old_relation_name TO new_relation_name;
-```
-### CONSTRAINTS
-Constraints are used to specify rules for the data in a table. If there is any violation between the constraint and the data action, the action is aborted by the constraint. It can be specified when the table is created (using CREATE TABLE) or after it is created (using ALTER TABLE).
-### 1. NOT NULL
-When a column is defined as NOT NULL, it becomes mandatory to enter a value in that column.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size) NOT NULL
-);
-```
-### 2. UNIQUE
-Ensures that values in a column are unique.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size) UNIQUE
-);
-```
-### 3. CHECK
-Specifies a condition that each row must satisfy.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size) CHECK (logical_expression)
-);
-```
-### 4. PRIMARY KEY
-Used to uniquely identify each record in a table.
-Properties:
-Must contain unique values.
-Cannot be null.
-Should contain minimal fields.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size) PRIMARY KEY
-);
-```
-### 5. FOREIGN KEY
-Used to reference the primary key of another table.
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  column_name data_type(size),
-  FOREIGN KEY (column_name) REFERENCES other_table(column)
-);
-```
-### 6. DEFAULT
-Used to insert a default value into a column if no value is specified.
-
-Syntax:
-```sql
-CREATE TABLE Table_Name (
-  col_name1 data_type,
-  col_name2 data_type,
-  col_name3 data_type DEFAULT 'default_value'
-);
-```
-
 **Question 1**
 --
-Create a table named Orders with the following columns:
+Update the reorder level to 40 pieces for all products belonging to the 'Grocery' category in the products table.  
 
-OrderID as INTEGER
-OrderDate as TEXT
-CustomerID as INTEGER
+PRODUCTS TABLE  
+name               type  
+product_id         INT  
+product_name       VARCHAR(100)  
+category           VARCHAR(50)  
+cost_price         DECIMAL(10,2)  
+sell_price         DECIMAL(10,2)  
+reorder_lvl        INT  
+quantity           INT  
+supplier_id        INT  
 
+```sql
+UPDATE PRODUCTS SET reorder_lvl = 40 WHERE category = 'Grocery';
 ```
-CREATE TABLE Orders(
-OrderID INTEGER,
-OrderDate TEXT,
-CustomerID INTEGER
-);
 
-```
-
-**Output:**
-
-<img width="1273" height="782" alt="Screenshot 2026-11-19 211914" src="https://github.com/user-attachments/assets/cbb8b5ff-c9c6-4272-855a-5b2670797135" />
-
+**Output:**  
+<img width="447" height="297" alt="Screenshot 2026-09-01 212204" src="https://github.com/user-attachments/assets/7d825761-2b74-4ff2-adbe-83e87818133b" />
+<img width="992" height="297" alt="Screenshot 2026-09-01 212215" src="https://github.com/user-attachments/assets/4a7a9a86-8ab5-4416-96d0-76afbc0ac4fe" />
+<img width="986" height="297" alt="Screenshot 2026-09-01 212228" src="https://github.com/user-attachments/assets/a3d4d95b-ddf7-4066-8459-52bc7391cb1a" />
 
 **Question 2**
 ---
-Write an SQL query to add a new column email of type TEXT to the Student_details table, and ensure that this column cannot contain NULL values and make default value as 'Invalid'
-```
-ALTER TABLE Student_details
-ADD COLUMN email TEXT NOT NULL DEFAULT 'Invalid';
+Write a SQL statement to Update the grade of all customers in Chennai city as  5.   
+Customer table (customer_id,cust_name,city,grade,salesman_id)
+
+```sql
+UPDATE Customer SET grade = 5 WHERE city = 'Chennai';
 ```
 
-**Output:**
-
-<img width="1298" height="681" alt="Screenshot 2026-11-19 212046" src="https://github.com/user-attachments/assets/f4830a01-b3f2-4683-956d-13d4c1d96ebd" />
+**Output:**  
+<img width="412" height="367" alt="image" src="https://github.com/user-attachments/assets/11a8ef38-1cf9-4503-839f-0f4387bf516d" />
+<img width="1037" height="332" alt="image" src="https://github.com/user-attachments/assets/3a8a1000-ee2a-4287-b8c7-545347017048" />
 
 **Question 3**
 ---
-Create a table named Shipments with the following constraints:
-ShipmentID as INTEGER should be the primary key.
-ShipmentDate as DATE.
-SupplierID as INTEGER should be a foreign key referencing Suppliers(SupplierID).
-OrderID as INTEGER should be a foreign key referencing Orders(OrderID).
-```
-CREATE TABLE Shipments(
-ShipmentID INTEGER PRIMARY KEY,
-ShipmentDate DATE,
-SupplierID INTEGER,
-OrderID INTEGER,
-FOREIGN KEY(SupplierID)REFERENCES Suppliers(SupplierID)
-FOREIGN KEY(OrderID)REFERENCES Orders(OrderID)
-);
+Write a SQL query to Delete customers with 'GRADE' 3 or 'AGENT_CODE' 'A008' whose 'OUTSTANDING_AMT' is less than 5000
 
-
-
+```sql
+DELETE FROM Customer WHERE (GRADE = 3 OR AGENT_CODE = 'A008') AND OUTSTANDING_AMT < 5000;
 ```
 
-**Output:**
-
-<img width="1282" height="693" alt="Screenshot 2026-11-19 212311" src="https://github.com/user-attachments/assets/21eaec99-ce08-447f-b42b-fe4f3779ba0d" />
-
+**Output:**  
+<img width="152" height="267" alt="image" src="https://github.com/user-attachments/assets/58329cb9-d594-4dde-b9e4-ee8fee4f4b4f" />
+<img width="1122" height="238" alt="image" src="https://github.com/user-attachments/assets/f64cfc85-6072-4f31-bcda-abf82313e23f" />
+<img width="1127" height="238" alt="image" src="https://github.com/user-attachments/assets/7f02e957-bc3a-4688-a864-5ce5f9e612ad" />
 
 **Question 4**
 ---
-Write a SQL query to add a column named Date_of_birth as Date in the Student_details table.
+Write a SQL query to Delete customers from 'customer' table where 'CUST_CITY' is not 'New York' and 'OUTSTANDING_AMT' is greater than 5000.
 
+```sql
+DELETE FROM Customer WHERE CUST_CITY != 'New York' AND OUTSTANDING_AMT > 5000;
 ```
-alter table Student_details
-add Date_of_birth  Date;
-```
 
-**Output:**
-
-<img width="1302" height="787" alt="Screenshot 2026-11-19 212441" src="https://github.com/user-attachments/assets/cf4c1b9e-597c-42a6-9bf9-43f2682d5056" />
+**Output:**  
+<img width="170" height="493" alt="image" src="https://github.com/user-attachments/assets/451a04c1-3df5-4089-9925-2f38fddb1c38" />
+<img width="1122" height="397" alt="image" src="https://github.com/user-attachments/assets/7f196434-9bdb-479b-8888-b3b483b4cf36" />
+<img width="1122" height="392" alt="image" src="https://github.com/user-attachments/assets/5be69530-6eb0-4595-8397-eca124920893" />
 
 
 **Question 5**
 ---
-Insert the following employees into the Employee table:
+Write a SQL query to Delete customers from 'customer' table where 'GRADE' is less than 2.
 
-EmployeeID  Name        Position    Department  Salary
-----------  ----------  ----------  ----------  ----------
-2           John Smith  Developer   IT          75000
-3           Anna Bell   Designer    Marketing   68000
-
-```
-INSERT INTO Employee
-(EmployeeID,Name,Position,Department,Salary)
-values('2','John Smith','Developer','IT','75000'),
-      ('3','Anna Bell','Designer','Marketing','68000');
-
+```sql
+DELETE FROM Customer WHERE GRADE < 2;
 ```
 
-**Output:**
-
-<img width="1276" height="782" alt="Screenshot 2026-11-19 212610" src="https://github.com/user-attachments/assets/f45f0c96-62b7-44fd-ae1b-42edcb8c639c" />
+**Output:**  
+<img width="551" height="467" alt="image" src="https://github.com/user-attachments/assets/66616223-6f20-460f-9d2e-fa6c7077f1ce" />
 
 **Question 6**
 ---
-Insert a student with RollNo 201, Name David Lee, Gender M, Subject Physics, and MARKS 92 into the Student_details table.
+Write a query to fetch the number of employees working in the department ‘HR’.  
 
+EmployeeInfo
+EmpID EmpFname EmpLname Department Project Address DOB Gender  
+1 Sanjay Mehra HR P1 Hyderabad(HYD) 01/12/1976 M  
+2 Ananya Mishra Admin P2 Delhi(DEL) 02/05/1968 F  
+
+```sql
+SELECT COUNT(*) FROM Employeeinfo WHERE Department = 'HR';
 ```
-INSERT into Student_details(RollNo,Name,Gender,Subject,MARKS)
-VALUES(201,'David Lee','M','Physics',92);
-```
 
-**Output:**
-
-<img width="1291" height="676" alt="Screenshot 2026-11-19 212748" src="https://github.com/user-attachments/assets/b8f567d8-6326-4e66-8344-573a642bdad1" />
-
+**Output:**  
+<img width="212" height="132" alt="image" src="https://github.com/user-attachments/assets/547831a1-bf2d-49ef-94a3-53ff14b17d4a" />
 
 **Question 7**
 ---
-Create a table named Products with the following constraints:
+Write a SQL query to calculate the absolute value of the value1 column from the Calculations table.
 
-ProductID should be the primary key.
-ProductName should be NOT NULL.
-Price is of real datatype and should be greater than 0.
-Stock is of integer datatype and should be greater than or equal to 0.
-```
-CREATE TABLE Products(
-ProductID primary key,
-ProductName NOT NULL,
-Price real check(Price>0),
-Stock integer check(Stock>=0)
-);
+cid         name        type        notnull     dflt_value  pk   
+0           id          INTEGER     0                       1  
+1           value1      REAL        0                       0  
+2           value2      REAL        0                       0  
+3           base        INTEGER     0                       0  
+4           exponent    INTEGER     0                       0  
+5           number      REAL        0                       0  
+6           decimal     REAL        0                       0  
 
-
+```sql
+SELECT id, value1, ABS(value1) AS absolute_value FROM Calculations;
 ```
 
-**Output:**
-
-<img width="1250" height="700" alt="Screenshot 2026-11-19 213002" src="https://github.com/user-attachments/assets/ad94963a-32f7-45c1-8081-8f004482f7ea" />
-
+**Output:**  
+<img width="717" height="208" alt="image" src="https://github.com/user-attachments/assets/092922fc-23f6-43d7-b510-890fd248da92" />
 
 **Question 8**
 ---
-Create a new table named products with the following specifications:
-product_id as INTEGER and primary key.
-product_name as TEXT and not NULL.
-list_price as DECIMAL (10, 2) and not NULL.
-discount as DECIMAL (10, 2) with a default value of 0 and not NULL.
-A CHECK constraint at the table level to ensure:
-list_price is greater than or equal to discount
-discount is greater than or equal to 0
-list_price is greater than or equal to 0
+Write a SQL query to calculate the discounted price for products where the discount percentage is greater than 0, and order the results by discounted_price in ascending order. Return product_id, original_price, discount_percentage, and discounted_price.
 
-```
-CREATE TABLE products(
-product_id INTEGER PRIMARY KEY,
-product_name TEXT NOT NULL,
-list_price DECIMAL(10,2) NOT NULL CHECK((list_price>=discount) and (list_price>=0)),
-discount DECIMAL(10,2) DEFAULT 0 NOT NULL CHECK(discount>=0));
+Sample table: Products  
+product_id | original_price | discount_percentage     
+101 | 50.00 | 0.10   
+102 | 75.00 | 0.00   
+103 | 100.00 | 0.20  
 
+```sql
+SELECT product_id, original_price, discount_percentage, 
+(original_price - (original_price * discount_percentage)) AS discounted_price
+FROM Products;
 ```
 
 **Output:**
-
-<img width="1300" height="730" alt="Screenshot 2026-11-19 213207" src="https://github.com/user-attachments/assets/5f532fa6-c601-412d-ad92-bc004a7e8c9b" />
+<img width="1081" height="165" alt="image" src="https://github.com/user-attachments/assets/a40db792-bccf-41c2-bb9d-f8ce4da04c96" />
 
 **Question 9**
 ---
-Create a table named Orders with the following constraints:
-OrderID as INTEGER should be the primary key.
-OrderDate as DATE should be not NULL.
-CustomerID as INTEGER should be a foreign key referencing Customers(CustomerID).
+Write a SQL query to retrieve the year, month, and day from the hiredate column in the emp table.
 
-```
-CREATE TABLE Orders(
-OrderID INTEGER PRIMARY KEY,
-OrderDate DATE NOT NULL,
-CustomerID INTEGER,
-FOREIGN KEY(CustomerID)REFERENCES Customers(CustomerID)
-);
-
+```sql
+SELECT 
+    strftime('%Y', hiredate) AS Year,
+    strftime('%m', hiredate) AS Month,
+    strftime('%d', hiredate) AS Day
+FROM emp;
 ```
 
-**Output:**
-
-<img width="1276" height="717" alt="Screenshot 2026-11-19 213358" src="https://github.com/user-attachments/assets/3194401c-5aca-4849-8cb1-0076c42c497c" />
-
+**Output:**  
+<img width="643" height="276" alt="image" src="https://github.com/user-attachments/assets/58cea3d2-f666-4445-b87f-ff208da40a18" />
 
 **Question 10**
 ---
-Insert all employees from Former_employees into Employee
+Write a SQL query to retrieve all employee names in lower case.   
 
-Table attributes are EmployeeID, Name, Department, Salary
+Table name: emp  
+name        type  
+empno       INT  
+ename       VARCHAR(100)  
+job         VARCHAR(50)  
+mgr         INT  
+hiredate    DATE  
+sal         DECIMAL(10,2)  
+comm        DECIMAL(10,2)  
+deptno      INT  
 
+```sql
+SELECT LOWER(ename) AS EmpName FROM emp;
 ```
-INSERT INTO Employee (EmployeeID, Name, Department, Salary)
-SELECT EmployeeID, Name, Department, Salary
-FROM Former_employees;
 
-```
+**Output:**  
+<img width="212" height="471" alt="image" src="https://github.com/user-attachments/assets/7ae34c6d-d6bc-455b-bb83-9919def1fe29" />
 
-**Output:**
-
-<img width="1246" height="712" alt="Screenshot 2026-11-19 213601" src="https://github.com/user-attachments/assets/38887bdc-7397-4f36-be9a-9b72c6933512" />
-
+**Module**
+<img width="1347" height="82" alt="image" src="https://github.com/user-attachments/assets/283c1015-120c-4bf8-bddc-a7464060dbe2" />
 
 
 ## RESULT
-Thus, the SQL queries to implement different types of constraints and DDL commands have been executed successfully.
+Thus, the SQL queries to implement DML commands have been executed successfully.
